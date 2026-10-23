@@ -3,6 +3,15 @@
 All notable changes to the OddSockets Realtime Unity SDK are documented here.
 This project adheres to [Semantic Versioning](https://semver.org).
 
+## [1.0.4] - 2026-10-23
+
+Metadata and docs only - no code changes.
+
+- Removed a transport-implementation name from the package keywords and from two
+  README sentences; the dependency is unchanged and still bundled. Third-party
+  attribution continues to live in `Third Party Notices.md`, as the MIT licence
+  requires.
+
 ## [1.0.3] - 2026-10-05
 
 This tag exists primarily so the keyless token path is fetchable again: the

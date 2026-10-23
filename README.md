@@ -12,16 +12,16 @@ OddSockets - A division of Tyga.Cloud Ltd
 - Unity 2021.3 or newer
 - [Newtonsoft Json](https://docs.unity3d.com/Packages/com.unity.nuget.newtonsoft-json@3.2/manual/index.html) (`com.unity.nuget.newtonsoft-json`) - resolved automatically as a package dependency
 
-The Socket.IO transport ([SocketIOUnity](https://github.com/itisnajim/SocketIOUnity),
-MIT) is bundled with this package under `ThirdParty/SocketIOUnity` - nothing extra
-to install.
+The realtime transport is bundled with this package under `ThirdParty/` - nothing
+extra to install. Bundled third-party components and their licenses are listed in
+[Third Party Notices.md](Third%20Party%20Notices.md).
 
 ## Install
 
 ### Asset Store
 
 Import the package from the Asset Store. Newtonsoft Json is pulled in automatically
-as a dependency; the Socket.IO transport is bundled. No further setup needed.
+as a dependency; the realtime transport is bundled. No further setup needed.
 
 ### Package Manager (git URL)
 
