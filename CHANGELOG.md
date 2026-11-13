@@ -3,6 +3,47 @@
 All notable changes to the OddSockets Realtime Unity SDK are documented here.
 This project adheres to [Semantic Versioning](https://semver.org).
 
+## [1.1.0] - Unreleased
+
+A dropped connection now comes back with its subscriptions, and a message says who sent it.
+
+### Added
+- `OddSocketsClient.OnReconnected`. Raised after `OnConnected` when the client had been
+  connected before and every subscribed channel has been subscribed again. Republish
+  anything other clients need from you (state, status) here.
+- Messages carry `Id` and `Publisher` (`Publisher.UserId`), live and from `GetHistoryAsync`.
+
+### Fixed
+- `Sender` was always null on live messages and in history. It is now the publishing
+  user's id.
+- A connection lost on the transport's own thread never came back: every reconnect
+  attempt failed with "Create can only be called from the main thread". Connection loss
+  is now handled on the main thread.
+- After a reconnect the client reported its channels as subscribed but received nothing
+  and was missing from presence. Subscribed channels are now subscribed again on the new
+  connection before `OnConnected` is raised. A channel that cannot be restored is marked
+  unsubscribed and reported through `OnError`.
+- A reconnect could leave the previous connection alive next to the new one. The client
+  is now the only thing that reconnects, and the previous connection is closed first.
+- `client.On("message", ...)` (and the other built-in event names: `subscribed`,
+  `unsubscribed`, `published`, `presence`, `presence_change`, `history`) replaced the
+  SDK's own handling, so channel callbacks stopped; `client.Off(...)` then stopped both.
+  Custom listeners on those names now run alongside the channel callbacks, and removing
+  one leaves the channel callbacks in place.
+- Two callers subscribing to the same channel at the same moment: the second
+  `SubscribeAsync` returned at once, before the channel was joined, and reported success
+  even when the subscribe then failed. Every caller now gets control back only once the
+  channel is joined, and a subscribe that fails, fails for every caller waiting on it.
+- Each `SubscribeAsync` left one listener behind on the client's `OnError` event. It is
+  now removed whichever way the subscribe ends.
+
+### Notes
+- A channel's local presence list is cleared when its subscription is restored and is
+  filled again by the roster the service sends straight after, so it can be empty for a
+  moment inside `OnReconnected`. Use the channel's `OnPresence` event or
+  `GetPresenceAsync()` rather than reading `PresenceMap` in that handler.
+- No API was removed or renamed.
+
 ## [1.0.4] - 2026-10-23
 
 Metadata and docs only - no code changes.
