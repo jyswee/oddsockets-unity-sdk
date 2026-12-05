@@ -3,6 +3,21 @@
 All notable changes to the OddSockets Realtime Unity SDK are documented here.
 This project adheres to [Semantic Versioning](https://semver.org).
 
+## [1.2.0] - 2026-12-05
+
+### Added
+- Peer links: a separate package, `com.oddsockets.unity.peer` (same repository, `?path=/Peer~`).
+  `client.Peer().Open(channel, userId)` opens a direct link to another player in a channel:
+  an unreliable lane for positions, a reliable lane for events, a relay when no direct path
+  forms, and delivery through OddSockets until the link is up. Works with players on the
+  OddSockets JS and Godot SDKs. Native platforms use Unity's WebRTC package; WebGL uses the
+  browser's own WebRTC.
+- `OddSocketsClient.EmitWithAckAsync` (emit and wait for the worker's answer) and
+  `OddSocketsClient.ConnectionId`.
+
+### Fixed
+- Includes the 1.1.1 WebGL fix: reconnects, token refresh and request timeouts complete on WebGL.
+
 ## [1.1.1] - 2026-12-05
 
 ### Fixed

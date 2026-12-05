@@ -1,0 +1,14 @@
+{
+  "name": "com.oddsockets.unity.peer",
+  "version": "1.2.0",
+  "displayName": "OddSockets Peer Links",
+  "description": "Direct links between players in an OddSockets channel: setup over your existing OddSockets connection, an unreliable and a reliable lane, relay fallback, and delivery through OddSockets until a link is up. Use with com.oddsockets.unity 1.2.0.\n\nOddSockets - A division of Tyga.Cloud Ltd",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.webrtc": "3.0.0"
+  },
+  "author": {
+    "name": "OddSockets - A division of Tyga.Cloud Ltd",
+    "email": "jyswee@gmail.com"
+  }
+}

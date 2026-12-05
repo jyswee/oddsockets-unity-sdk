@@ -163,6 +163,17 @@ client.Initialize(new OddSocketsUnityConfig
 Token minting requires a one-time app registration (your token issuer +
 verification material) — contact us via [oddsockets.com](https://oddsockets.com).
 
+## Peer links (direct player-to-player)
+
+For games that need a fast connection between players, the separate package
+`com.oddsockets.unity.peer` opens direct links between players in a channel, with a
+relay when no direct path forms and delivery through OddSockets until the link is up.
+Install it alongside this package:
+```
+https://github.com/jyswee/oddsockets-unity-sdk.git?path=/Peer~#v1.2.0
+```
+See [Peer~/README.md](Peer~/README.md).
+
 ## Get an API Key
 
 No free tier — every plan starts with a 7-day free trial (nothing is charged
