@@ -3,6 +3,13 @@
 All notable changes to the OddSockets Realtime Unity SDK are documented here.
 This project adheres to [Semantic Versioning](https://semver.org).
 
+## [1.1.1] - 2026-12-05
+
+### Fixed
+- WebGL builds never reconnected after a dropped connection, never refreshed a token
+  before it expired, and no request ever timed out: on WebGL there are no worker threads,
+  so the timers these waits relied on never fired. Every wait now completes on WebGL too.
+
 ## [1.1.0] - Unreleased
 
 A dropped connection now comes back with its subscriptions, and a message says who sent it.
