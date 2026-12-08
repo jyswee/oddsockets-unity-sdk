@@ -3,6 +3,21 @@
 All notable changes to the OddSockets Realtime Unity SDK are documented here.
 This project adheres to [Semantic Versioning](https://semver.org).
 
+## [1.2.1] - 2026-12-08
+
+### Fixed
+- Token refresh on day-first device cultures (for example en-GB). A game that read the
+  token's expiry through `JObject` got a month-first date string, which those cultures
+  read with day and month swapped: the token looked expired and the client refreshed it
+  over and over. The client now times its refresh from the token's own `exp`, and reads
+  `ExpiresAt` the same way on every culture.
+- A token refresh never runs sooner than 5 seconds after the previous one, even for a
+  token that already looks expired.
+- Peer links: `Open` now throws when this platform cannot run a link (for example a
+  WebRTC plugin that fails to load), instead of returning a link that stays on the
+  channel with no visible error. The failed link is closed, so a later `Open` can retry.
+  A new `PeerLink.StartError` holds the reason for incoming links.
+
 ## [1.2.0] - 2026-12-05
 
 ### Added
