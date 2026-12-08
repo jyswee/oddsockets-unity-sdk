@@ -170,7 +170,7 @@ For games that need a fast connection between players, the separate package
 relay when no direct path forms and delivery through OddSockets until the link is up.
 Install it alongside this package:
 ```
-https://github.com/jyswee/oddsockets-unity-sdk.git?path=/Peer~#v1.2.0
+https://github.com/jyswee/oddsockets-unity-sdk.git?path=/Peer~#v1.2.2
 ```
 See [Peer~/README.md](Peer~/README.md).
 

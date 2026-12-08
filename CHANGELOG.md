@@ -3,6 +3,15 @@
 All notable changes to the OddSockets Realtime Unity SDK are documented here.
 This project adheres to [Semantic Versioning](https://semver.org).
 
+## [1.2.2] - 2026-12-08
+
+### Fixed
+- A publish the server refuses (for example over the per-minute message limit) now fails
+  at once with `OddSocketsRequestRefusedException` (`Code`, `LimitType`,
+  `RetryAfterSeconds`) instead of waiting 10 seconds and throwing "Publish timeout".
+  Only a refusal of that channel's publish fails it.
+- `PublishAsync` no longer leaves an `OnError` handler behind on every call.
+
 ## [1.2.1] - 2026-12-08
 
 ### Fixed

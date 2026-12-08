@@ -22,8 +22,8 @@ OddSockets - A division of Tyga.Cloud Ltd
 
 In `Window > Package Manager > + > Add package from git URL`, add both:
 ```
-https://github.com/jyswee/oddsockets-unity-sdk.git#v1.2.0
-https://github.com/jyswee/oddsockets-unity-sdk.git?path=/Peer~#v1.2.0
+https://github.com/jyswee/oddsockets-unity-sdk.git#v1.2.2
+https://github.com/jyswee/oddsockets-unity-sdk.git?path=/Peer~#v1.2.2
 ```
 
 ## Use
